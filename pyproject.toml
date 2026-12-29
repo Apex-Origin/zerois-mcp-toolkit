@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zerois-mcp-toolkit"
+version = "0.1.0"
+description = "Official MCP Server (Remote Streamable HTTP + Local Stdio) & Zero-Dependency Python SDK for Zerois Enterprise Data APIs and Free DeepSeek-R1 / BGE-M3 Gateway"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Apex-Origin Technology (Zerois)", email = "api@zerois.cn" }
+]
+keywords = [
+  "mcp",
+  "mcp-server",
+  "model-context-protocol",
+  "china-icp",
+  "kyb",
+  "cnaps",
+  "pboc-lpr",
+  "eu-vat",
+  "customs-hs-code",
+  "ofac-sanctions",
+  "deepseek-r1",
+  "bge-m3",
+  "zerois"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Internet :: WWW/HTTP"
+]
+dependencies = []
+
+[project.scripts]
+zerois-mcp = "zerois_toolkit:main_mcp_stdio"
+zerois-cli = "zerois_toolkit:main_cli"
+
+[project.urls]
+Homepage = "https://www.zerois.cn"
+Documentation = "https://www.zerois.cn/docs"
+"API Catalog" = "https://www.zerois.cn/apis"
+"Online Tools" = "https://www.zerois.cn/tools"
+"LLM Plaza" = "https://www.zerois.cn/models"
+Repository = "https://github.com/Apex-Origin/zerois-mcp-toolkit"
+"MCP Discovery" = "https://www.zerois.cn/.well-known/mcp.json"
+
+[tool.setuptools]
+py-modules = ["zerois_toolkit"]
