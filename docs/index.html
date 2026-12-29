@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zerois MCP Server &amp; Python Compliance Toolkit — Official Docs &amp; Offline Validators</title>
+  <meta name="description" content="Official documentation and live browser statutory validators (GB 32100 USCC Mod-31, ISO 13616 IBAN Mod-97, ISO 6346 Container Mod-11) for Zerois MCP Server (https://api.zerois.cn/mcp) and 77+ enterprise data APIs." />
+  <link rel="canonical" href="https://apex-origin.github.io/zerois-mcp-toolkit/" />
+  <style>
+    :root {
+      --bg: #f5f8fc;
+      --card: #ffffff;
+      --text: #0c1324;
+      --muted: #526077;
+      --border: #dfe6f3;
+      --primary: #164bff;
+      --primary-soft: #edf3ff;
+      --code-bg: #0b1120;
+      --ok: #059669;
+      --err: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 20px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 12px 32px -18px rgba(15, 35, 95, 0.12);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary); border: 1px solid #c9dbff;
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.3; }
+    .lead { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px;
+      border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+    }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 24px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    h2 { font-size: 19px; margin: 28px 0 12px; }
+    h3 { font-size: 15.5px; margin: 0 0 8px; }
+    pre {
+      background: var(--code-bg); color: #e2e8f0; padding: 16px; border-radius: 12px;
+      overflow-x: auto; font-size: 13px; line-height: 1.55; margin: 10px 0 0;
+    }
+    .input-row { display: flex; gap: 8px; margin-top: 10px; }
+    input[type="text"] {
+      flex: 1; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-family: Consolas, monospace; font-size: 13.5px;
+    }
+    button.run {
+      padding: 9px 14px; border-radius: 8px; border: none; background: var(--primary);
+      color: #fff; font-weight: 600; cursor: pointer; font-size: 13px;
+    }
+    .res { margin-top: 8px; font-size: 13px; font-weight: 600; min-height: 20px; }
+    .links-list { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 0; list-style: none; margin: 10px 0 0; }
+    .links-list a { color: var(--primary); text-decoration: none; font-size: 13.5px; font-weight: 500; }
+    .links-list a:hover { text-decoration: underline; }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badges">
+        <span class="badge">MCP 2025-03-26 Streamable HTTP &amp; Stdio</span>
+        <span class="badge">Python 3.9+ Zero Dependencies</span>
+        <span class="badge">MIT Open Source</span>
+      </div>
+      <h1>Zerois MCP Server &amp; Statutory Compliance Toolkit</h1>
+      <p class="lead">
+        零序（Zerois）官方开源 MCP 服务端与零依赖 Python 国标/国际离线预检套件。单密钥直连 <strong>77+ 项标准化企业核验 API</strong>（工信部 ICP 备案、企业工商与 25% UBO 穿透、税务一般纳税人与 A 级信用、人民银行 12 位联行号、分段 LPR 计息、欧盟 VIES 税号、海关 10 位 HS 退税、OFAC 制裁）及 <strong>14 款 OpenAI 兼容主流大模型</strong>（含 7 款 ¥0 永久免费 DeepSeek-R1 / Qwen3 / BGE-M3 向量模型）。
+      </p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://www.zerois.cn">零序 Zerois 官网</a>
+        <a class="btn" href="https://www.zerois.cn/tools">50+ 免登在线工具箱</a>
+        <a class="btn" href="https://www.zerois.cn/apis">77+ 企业级 API 目录</a>
+        <a class="btn" href="https://www.zerois.cn/models">大模型广场 (含 ¥0 免费 R1)</a>
+        <a class="btn" href="https://github.com/Apex-Origin/zerois-mcp-toolkit">GitHub 源码仓库 (v0.1.0)</a>
+      </div>
+    </section>
+
+    <h2>1. 浏览器纯本地 0ms 国标与国际编码实时校验器（Offline Pre-Flight Validators）</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>GB 32100-2015 统一社会信用代码（模 31）</h3>
+        <p style="margin:0;font-size:13px;color:var(--muted)">毫秒级校验 18 位企业税号合法性并推算期望校验位。</p>
+        <div class="input-row">
+          <input id="usccInput" type="text" value="91440300708461136T" aria-label="18位统一社会信用代码" />
+          <button class="run" type="button" onclick="checkUscc()">校验</button>
+        </div>
+        <div id="usccRes" class="res"></div>
+      </div>
+
+      <div class="card">
+        <h3>ISO 13616 国际银行电汇 IBAN（模 97）</h3>
+        <p style="margin:0;font-size:13px;color:var(--muted)">跨境收付汇前本地核对欧洲与国际 IBAN 账号校验位。</p>
+        <div class="input-row">
+          <input id="ibanInput" type="text" value="DE89370400440532013000" aria-label="IBAN账号" />
+          <button class="run" type="button" onclick="checkIban()">校验</button>
+        </div>
+        <div id="ibanRes" class="res"></div>
+      </div>
+
+      <div class="card">
+        <h3>ISO 6346 国际海运集装箱号（模 11）</h3>
+        <p style="margin:0;font-size:13px;color:var(--muted)">报关提单录入前核验 11 位箱主代码与第 11 位模 11 校验位。</p>
+        <div class="input-row">
+          <input id="ctnInput" type="text" value="MSCU6639870" aria-label="11位集装箱号" />
+          <button class="run" type="button" onclick="checkCtn()">校验</button>
+        </div>
+        <div id="ctnRes" class="res"></div>
+      </div>
+    </div>
+
+    <h2>2. 30 秒接入 Cursor / Claude Desktop / Windsurf（双模式 MCP）</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>方式 A：远程托管 Streamable HTTP（推荐 · 零本地安装）</h3>
+        <pre>{
+  "mcpServers": {
+    "zerois": {
+      "url": "https://api.zerois.cn/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ZEROIS_API_KEY"
+      }
+    }
+  }
+}</pre>
+      </div>
+      <div class="card">
+        <h3>方式 B：本地 Python Stdio（含 4 项免密钥离线工具）</h3>
+        <pre>pip install git+https://github.com/Apex-Origin/zerois-mcp-toolkit.git
+
+# claude_desktop_config.json
+{
+  "mcpServers": {
+    "zerois-local": {
+      "command": "zerois-mcp",
+      "env": { "ZEROIS_API_KEY": "YOUR_ZEROIS_API_KEY" }
+    }
+  }
+}</pre>
+      </div>
+    </div>
+
+    <h2>3. 50+ 免登录交互式专业工作台与 Python 批量脚本导航</h2>
+    <div class="card">
+      <h3>企服工商、域名安全与司法尽调</h3>
+      <ul class="links-list">
+        <li><a href="https://www.zerois.cn/tools/icp-beian">ICP备案四端在线查询</a></li>
+        <li><a href="https://www.zerois.cn/tools/domain-intel">域名WHOIS与SPF/DMARC加固</a></li>
+        <li><a href="https://www.zerois.cn/tools/enterprise-registry">企业工商登记照面查询</a></li>
+        <li><a href="https://www.zerois.cn/tools/enterprise-ubo-beneficiary">25%受益所有人(UBO)股权穿透</a></li>
+        <li><a href="https://www.zerois.cn/tools/enterprise-dishonest">失信被执行人与限高令排查</a></li>
+        <li><a href="https://www.zerois.cn/tools/phishing-url-detect">钓鱼同形域名Unicode检测</a></li>
+        <li><a href="https://www.zerois.cn/tools/oss-license-audit">开源组件AGPL/GPL许可证审计</a></li>
+        <li><a href="https://www.zerois.cn/tools/cve-vuln-intel">CISA在野利用高危CVE情报</a></li>
+      </ul>
+      <h3 style="margin-top:16px">财税清算、跨境贸易与法务精算</h3>
+      <ul class="links-list">
+        <li><a href="https://www.zerois.cn/tools/taxpayer-status">一般纳税人资格与专票抵扣计算</a></li>
+        <li><a href="https://www.zerois.cn/tools/enterprise-tax-credit">历年A级纳税信用等级查询</a></li>
+        <li><a href="https://www.zerois.cn/tools/cnaps-bank-code">人民银行12位开户行联行号查询</a></li>
+        <li><a href="https://www.zerois.cn/tools/bank-card-iban">银行卡BIN与国际IBAN/SWIFT校验</a></li>
+        <li><a href="https://www.zerois.cn/tools/pboc-lpr-rate">民商事逾期分段LPR利息计算器</a></li>
+        <li><a href="https://www.zerois.cn/tools/eu-vat-verify">欧盟27国VIES VAT税号核验</a></li>
+        <li><a href="https://www.zerois.cn/tools/customs-hs-code">10位海关HS编码与出口退税试算</a></li>
+        <li><a href="https://www.zerois.cn/tools/crossborder-tro-audit">跨境电商TRO商标侵权检测</a></li>
+        <li><a href="https://www.zerois.cn/tools/global-sanctions-screen">OFAC/UN/EU全球制裁名单筛查</a></li>
+        <li><a href="https://www.zerois.cn/tools/short-video-parse">全网短视频与图文链接解析</a></li>
+        <li><a href="https://www.zerois.cn/tools/workday-calendar">法定调休工作日T+N交割推算</a></li>
+      </ul>
+    </div>
+
+    <footer>
+      MIT License · Maintained by <a href="https://www.zerois.cn" style="color:var(--primary)">极数本源（福州）科技有限公司 · 零序 Zerois</a> ·
+      <a href="https://www.zerois.cn/docs" style="color:var(--muted)">开发者文档</a> ·
+      <a href="https://www.zerois.cn/llms.txt" style="color:var(--muted)">llms.txt</a> ·
+      <a href="https://www.zerois.cn/openapi.json" style="color:var(--muted)">OpenAPI 3.1</a> ·
+      <a href="https://www.zerois.cn/.well-known/mcp.json" style="color:var(--muted)">MCP Manifest</a>
+    </footer>
+  </div>
+
+  <script>
+    const ALPHA = "0123456789ABCDEFGHJKLMNPQRTUWXY";
+    const W_USCC = [1,3,9,27,19,26,16,17,20,29,25,13,8,24,10,30,28];
+    const ISO_MAP = {0:0,1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:8,9:9,A:10,B:12,C:13,D:14,E:15,F:16,G:17,H:18,I:19,J:20,K:21,L:23,M:24,N:25,O:26,P:27,Q:28,R:29,S:30,T:31,U:32,V:34,W:35,X:36,Y:37,Z:38};
+
+    function checkUscc() {
+      const s = document.getElementById("usccInput").value.replace(/[\s-]+/g, "").toUpperCase();
+      const el = document.getElementById("usccRes");
+      if (s.length !== 18) { el.style.color = "var(--err)"; el.textContent = "长度应为 18 位（当前 " + s.length + " 位）"; return; }
+      let sum = 0;
+      for (let i = 0; i < 17; i++) {
+        const p = ALPHA.indexOf(s[i]);
+        if (p < 0) { el.style.color = "var(--err)"; el.textContent = "第 " + (i+1) + " 位含非法字符 " + s[i]; return; }
+        sum += p * W_USCC[i];
+      }
+      const exp = ALPHA[(31 - (sum % 31)) % 31];
+      if (s[17] === exp) { el.style.color = "var(--ok)"; el.textContent = "✓ 通过 GB 32100-2015 模 31 校验（校验位 " + exp + "）"; }
+      else { el.style.color = "var(--err)"; el.textContent = "✗ 校验位不匹配：当前第 18 位为 " + s[17] + "，期望为 " + exp; }
+    }
+
+    function checkIban() {
+      const s = document.getElementById("ibanInput").value.replace(/[\s-]+/g, "").toUpperCase();
+      const el = document.getElementById("ibanRes");
+      if (!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(s)) { el.style.color = "var(--err)"; el.textContent = "✗ IBAN 格式不正确"; return; }
+      const rearr = s.slice(4) + s.slice(0, 4);
+      let rem = 0;
+      for (const ch of rearr) {
+        const digits = (ch >= "A" && ch <= "Z") ? String(ch.charCodeAt(0) - 55) : ch;
+        for (const d of digits) rem = (rem * 10 + Number(d)) % 97;
+      }
+      if (rem === 1) { el.style.color = "var(--ok)"; el.textContent = "✓ 通过 ISO 13616 模 97 国际电汇账号校验"; }
+      else { el.style.color = "var(--err)"; el.textContent = "✗ 模 97 校验未通过（余数 " + rem + " ≠ 1）"; }
+    }
+
+    function checkCtn() {
+      const s = document.getElementById("ctnInput").value.replace(/[\s-]+/g, "").toUpperCase();
+      const el = document.getElementById("ctnRes");
+      if (!/^[A-Z]{3}[UJZ]\d{7}$/.test(s)) { el.style.color = "var(--err)"; el.textContent = "✗ 应为 4 位箱主/设备码 + 7 位数字"; return; }
+      let sum = 0;
+      for (let i = 0; i < 10; i++) sum += ISO_MAP[s[i]] * (1 << i);
+      const exp = (sum % 11) % 10;
+      if (Number(s[10]) === exp) { el.style.color = "var(--ok)"; el.textContent = "✓ 通过 ISO 6346 模 11 集装箱校验（第 11 位 " + exp + "）"; }
+      else { el.style.color = "var(--err)"; el.textContent = "✗ 校验位错误：当前末位 " + s[10] + "，期望为 " + exp; }
+    }
+
+    checkUscc(); checkIban(); checkCtn();
+  </script>
+</body>
+</html>
