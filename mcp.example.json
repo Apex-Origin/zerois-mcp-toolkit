@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "zerois": {
+      "url": "https://api.zerois.cn/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ZEROIS_API_KEY"
+      }
+    },
+    "zerois-enterprise-only": {
+      "url": "https://api.zerois.cn/mcp?category=enterprise,finance",
+      "headers": {
+        "Authorization": "Bearer YOUR_ZEROIS_API_KEY"
+      }
+    }
+  }
+}
