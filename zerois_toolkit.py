@@ -29,7 +29,7 @@ import urllib.error
 import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 USCC_ALPHABET = "0123456789ABCDEFGHJKLMNPQRTUWXY"
 USCC_WEIGHTS = (1, 3, 9, 27, 19, 26, 16, 17, 20, 29, 25, 13, 8, 24, 10, 30, 28)
@@ -110,9 +110,9 @@ class ZeroisClient:
         ai_origin: str = "https://ai.zerois.cn",
         timeout: float = 25.0,
     ) -> None:
-        self.api_key = (api_key or os.getenv("ZEROIS_API_KEY") or "").strip()
+        self.api_key = (api_key or os.getenv("ZEROIS_API_KEY") or os.getenv("ZEROIS_KEY") or "").strip()
         if not self.api_key:
-            raise ValueError("Missing ZEROIS_API_KEY. Get one free at https://www.zerois.cn")
+            raise ValueError("Missing ZEROIS_API_KEY (or ZEROIS_KEY). Get one free at https://www.zerois.cn")
         self.api_origin = api_origin.rstrip("/")
         self.ai_origin = ai_origin.rstrip("/")
         self.timeout = timeout
@@ -241,7 +241,7 @@ def _forward_remote_mcp(method: str, params: Dict[str, Any], api_key: str, categ
 
 def main_mcp_stdio() -> int:
     """Run local MCP JSON-RPC 2.0 server over stdin/stdout."""
-    api_key = (os.getenv("ZEROIS_API_KEY") or "").strip()
+    api_key = (os.getenv("ZEROIS_API_KEY") or os.getenv("ZEROIS_KEY") or "").strip()
     category = (os.getenv("ZEROIS_MCP_CATEGORY") or "").strip()
 
     for raw_line in sys.stdin:
@@ -263,10 +263,16 @@ def main_mcp_stdio() -> int:
 
         if method == "initialize":
             proto = params.get("protocolVersion") or "2024-11-05"
+            mode_note = (
+                "Connected in hybrid mode: 4 local offline validators + remote Zerois cloud tools."
+                if api_key
+                else "Running in offline-only mode (4 local zero-dependency validators loaded). Set ZEROIS_API_KEY or ZEROIS_KEY to mount 77+ remote Zerois cloud tools."
+            )
             res: Dict[str, Any] = {
                 "protocolVersion": proto,
                 "capabilities": {"tools": {}},
                 "serverInfo": {"name": "zerois-mcp-toolkit", "version": __version__},
+                "instructions": mode_note,
             }
             sys.stdout.write(json.dumps({"jsonrpc": "2.0", "id": req_id, "result": res}, ensure_ascii=False) + "\n")
             sys.stdout.flush()
